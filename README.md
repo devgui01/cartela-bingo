@@ -26,7 +26,15 @@ O app é uma PWA: funciona no navegador e pode ser instalado.
 
 Precisa de HTTPS para instalar e para funcionar offline (service worker).
 
-## Publicar (qualquer hospedagem estática com HTTPS)
+## Site publicado
+
+**https://devgui01.github.io/cartela-bingo/**
+
+Repositório: https://github.com/devgui01/cartela-bingo
+
+Hospedagem: GitHub Pages (HTTPS, automático). Para atualizar, faça push na branch `main`.
+
+## Publicar em outro lugar (qualquer hospedagem estática com HTTPS)
 
 A pasta inteira é o site. Opções gratuitas: GitHub Pages, Netlify, Cloudflare Pages.
 Suba a pasta como está (sem build). Depois abra a URL no celular e instale.
@@ -55,6 +63,10 @@ Local, para testar:
     npx playwright install chromium
     python3 -m http.server 8765 &
     npm test
+
+Testes no site já publicado (GitHub Pages):
+
+    node test-producao.js
 
 O teste verifica: faixa de valores, valores únicos, marcar/desmarcar,
 persistência, soma de dias passados, histórico por dia, remoção por ✕,
