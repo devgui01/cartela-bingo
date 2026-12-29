@@ -1,0 +1,140 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Cartela Bingo — 6.000 no ano</title>
+<meta name="description" content="Cartela de bingo para marcar os valores que você consegue no dia e bater a meta de R$ 6.000 neste ano.">
+<meta name="theme-color" content="#0b5cad">
+<meta name="format-detection" content="telephone=no">
+<link rel="manifest" href="manifest.json">
+<link rel="apple-touch-icon" href="icons/apple-touch-icon.png">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="Cartela Bingo">
+<meta name="apple-mobile-web-app-status-bar-style" content="default">
+<link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+<div class="app">
+
+  <header class="top">
+    <div class="top-text">
+      <h1>Cartela Bingo</h1>
+      <p class="sub">Meta: <strong>R$ 6.000</strong> neste ano</p>
+    </div>
+    <span class="pill" id="cartelaPill">—</span>
+  </header>
+
+  <section class="card progress" aria-labelledby="progressTitle">
+    <h2 id="progressTitle" class="sr-only">Seu progresso</h2>
+
+    <p class="progress-label">
+      <span id="totalValue">R$ 0</span>
+      <span class="of">de R$ 6.000</span>
+    </p>
+
+    <div class="bar" role="progressbar" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0" id="bar">
+      <div class="bar-fill" id="barFill"></div>
+    </div>
+
+    <p class="progress-percent" id="percentText">0% da meta</p>
+
+    <div class="stats">
+      <div class="stat"><span class="stat-label">Faltam</span><span class="stat-value" id="remainingValue">R$ 6.000</span></div>
+      <div class="stat"><span class="stat-label">Dias no ano</span><span class="stat-value" id="daysLeft">0</span></div>
+      <div class="stat"><span class="stat-label">Por dia</span><span class="stat-value" id="dailyNeed">—</span></div>
+    </div>
+
+    <p class="hint small" id="avisoAno" hidden></p>
+  </section>
+
+  <section class="card" aria-labelledby="cardTitle">
+    <div class="card-head">
+      <h2 id="cardTitle">Sua cartela</h2>
+      <span class="pill" id="cardPill">0 de 25 marcadas</span>
+    </div>
+
+    <p class="hint">
+      Toque em um valor para marcar hoje. Toque de novo para desmarcar.
+      Os valores vão de R$ 20 a R$ 800.
+    </p>
+
+    <div class="grid" id="grid" role="group" aria-label="Cartela de bingo"></div>
+
+    <div class="actions">
+      <button type="button" class="btn btn-primary" id="btnSortear">Sortear um valor</button>
+    </div>
+
+    <p class="hint small" id="linhasInfo"></p>
+    <p class="hint small" id="todayInfo"></p>
+  </section>
+
+  <section class="card" aria-labelledby="historyTitle">
+    <div class="card-head">
+      <h2 id="historyTitle">Histórico</h2>
+      <span class="pill" id="historyPill">0 marcações</span>
+    </div>
+    <ul class="history" id="historyList"></ul>
+    <p class="empty" id="historyEmpty">Nenhuma marcação ainda. Toque em um valor da cartela para começar.</p>
+  </section>
+
+  <details class="card">
+    <summary>Backup, instalação e ajuda</summary>
+
+    <div class="backup">
+      <p class="hint">
+        Os dados ficam salvos neste aparelho e não são enviados para servidores.
+        Se trocar de celular ou limpar os dados do site, use o backup abaixo.
+      </p>
+
+      <div class="actions column">
+        <button type="button" class="btn btn-ghost" id="btnInstall" hidden>Instalar app</button>
+        <button type="button" class="btn btn-ghost" id="btnExport">Baixar backup (JSON)</button>
+        <button type="button" class="btn btn-ghost" id="btnImport">Restaurar backup</button>
+        <input type="file" id="fileImport" accept="application/json,.json" hidden>
+        <button type="button" class="btn btn-danger" id="btnReset">Apagar tudo e recomeçar</button>
+      </div>
+
+      <h3 class="mini-title">Como instalar</h3>
+      <ul class="help-list">
+        <li><strong>iPhone (Safari):</strong> abra o link no Safari → botão Compartilhar → “Adicionar à Tela de Início”.</li>
+        <li><strong>Android (Chrome):</strong> abra o link no Chrome → menu ⋮ → “Instalar app” ou “Adicionar à tela inicial”.</li>
+        <li>No iPhone, o Chrome não instala como app; use o Safari para instalar.</li>
+        <li>Sem instalar, o link também funciona normalmente no Chrome ou no Safari.</li>
+      </ul>
+
+      <h3 class="mini-title">Como funciona</h3>
+      <ul class="help-list">
+        <li>Cada toque em um valor é uma marcação de hoje com esse valor.</li>
+        <li>O total soma todas as marcações do ano em curso.</li>
+        <li>Complete 5 na horizontal, vertical ou diagonal para formar uma linha.</li>
+        <li>“Sortear um valor” marca um valor da cartela que ainda não foi marcado.</li>
+        <li>A cartela é gerada uma vez e fica salva. Use “Apagar tudo” para começar outra.</li>
+      </ul>
+    </div>
+  </details>
+
+  <footer class="foot">
+    <p>Cartela de bingo · valores de R$ 20 a R$ 800 · meta de R$ 6.000 no ano.</p>
+  </footer>
+</div>
+
+<div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+<div class="overlay" id="overlay" hidden>
+  <div class="overlay-box" role="dialog" aria-modal="true" aria-labelledby="overlayTitle">
+    <div class="trophy" aria-hidden="true">🎉</div>
+    <h2 id="overlayTitle">Meta batida!</h2>
+    <p id="overlayText">Você somou R$ 6.000.</p>
+    <button type="button" class="btn btn-primary" id="btnOverlayClose">Continuar</button>
+  </div>
+</div>
+
+<noscript>
+  <p style="padding:20px;font-family:sans-serif">Este app precisa de JavaScript ativado para funcionar.</p>
+</noscript>
+
+<script src="js/app.js"></script>
+</body>
+</html>
